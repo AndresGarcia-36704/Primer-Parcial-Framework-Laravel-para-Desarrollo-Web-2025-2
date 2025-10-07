@@ -20,5 +20,12 @@ class Product extends Model
         'product_price',
         'product_stock',
         'product_status',
+        'barcode',
+        'fk_category_product',
     ];
+
+    public function category()
+    {
+        return $this->belongsTo(Category::class, 'fk_category_product', 'id');
+    }   
 }

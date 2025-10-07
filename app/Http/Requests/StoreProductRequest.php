@@ -19,6 +19,8 @@ class StoreProductRequest extends FormRequest
             'product_price' => 'required|numeric|min:0',
             'product_stock' => 'required|integer|min:0',
             'product_status' => 'required|boolean',
+            'barcode' => 'nullable|string|max:100|unique:products,barcode',
+            'fk_category_product' => 'exists:categories,id',
         ];
     }
 }
